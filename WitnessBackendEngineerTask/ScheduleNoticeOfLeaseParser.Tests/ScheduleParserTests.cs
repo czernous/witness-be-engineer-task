@@ -37,7 +37,7 @@ public class ScheduleParserTests
             e.DateOfLeaseAndTerm);
 
         Assert.Equal("TGL383606", e.LesseesTitle);
-        Assert.Empty(e.Notes);
+        Assert.Null(e.Notes);
     }
 
     [Fact]
@@ -66,7 +66,7 @@ public class ScheduleParserTests
         Assert.Equal("Endeavour House, 47 Cuba Street, London", e.PropertyDescription);
         Assert.Equal("06.07.2009 125 years from 1.1.2009", e.DateOfLeaseAndTerm);
         Assert.Equal("EGL557357", e.LesseesTitle);
-        Assert.Empty(e.Notes);
+        Assert.Null(e.Notes);
     }
 
     [Fact]
@@ -132,7 +132,7 @@ public class ScheduleParserTests
         Assert.Equal("Ground Floor Premises", e.PropertyDescription);
         Assert.Equal("10.10.2018 from 10 October 2018 to and including 19 April 2028", e.DateOfLeaseAndTerm);
         Assert.Equal("TGL513556", e.LesseesTitle);
-        Assert.Empty(e.Notes);
+        Assert.Null(e.Notes);
     }
 
     [Fact]
