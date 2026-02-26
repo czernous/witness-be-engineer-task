@@ -7,7 +7,7 @@ public class ScheduleParserTests
     [Fact]
     public void Parses_entry_3_simple_wrapped_term()
     {
-        var raw = new RawScheduleNoticeOfLease 
+        var raw = new RawScheduleNoticeOfLease
         {
             EntryNumber = "3",
             EntryDate = "",
@@ -43,7 +43,7 @@ public class ScheduleParserTests
     [Fact]
     public void Parses_entry_1_with_plan_ref_and_125_years_term()
     {
-        var raw = new RawScheduleNoticeOfLease 
+        var raw = new RawScheduleNoticeOfLease
         {
             EntryNumber = "1",
             EntryDate = "",
@@ -108,7 +108,7 @@ public class ScheduleParserTests
     [Fact]
     public void Parses_entry_2_with_multiline_to_and_including_term()
     {
-        var raw = new RawScheduleNoticeOfLease 
+        var raw = new RawScheduleNoticeOfLease
         {
             EntryNumber = "2",
             EntryDate = "",
@@ -138,7 +138,7 @@ public class ScheduleParserTests
     [Fact]
     public void Does_not_break_on_extra_whitespace()
     {
-        var raw1 = new RawScheduleNoticeOfLease 
+        var raw1 = new RawScheduleNoticeOfLease
         {
             EntryNumber = "1",
             EntryDate = "",
@@ -152,7 +152,7 @@ public class ScheduleParserTests
             ]
         };
 
-        var raw2 = new  RawScheduleNoticeOfLease
+        var raw2 = new RawScheduleNoticeOfLease
         {
             EntryNumber = "1",
             EntryDate = "",

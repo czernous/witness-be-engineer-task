@@ -25,7 +25,7 @@ public class LeaseCacheDbContext : DbContext
         modelBuilder.Entity<CacheEntry>(entity =>
         {
             entity.HasKey(e => e.TitleNumber);
-            
+
             entity.Property(e => e.TitleNumber)
                 .IsRequired()
                 .HasMaxLength(200);

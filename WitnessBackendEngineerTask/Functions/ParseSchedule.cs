@@ -58,8 +58,8 @@ public class ParseScheduleFunction
             _logger.LogInformation("Parsing {Count} schedules concurrently", rawSchedulesList.Count);
 
             // Parse all schedules concurrently and write to cache as each completes
-            var parseTasks = rawSchedulesList.Select(rawEntry => 
-                Task.Run(async () => 
+            var parseTasks = rawSchedulesList.Select(rawEntry =>
+                Task.Run(async () =>
                 {
                     try
                     {
@@ -88,8 +88,8 @@ public class ParseScheduleFunction
             var failureCount = results.Count(r => !r.Success);
 
             _logger.LogInformation(
-                "Completed: {SuccessCount} succeeded, {FailureCount} failed", 
-                successCount, 
+                "Completed: {SuccessCount} succeeded, {FailureCount} failed",
+                successCount,
                 failureCount);
 
             // Mark that we've completed a full processing cycle
@@ -107,8 +107,8 @@ public class ParseScheduleFunction
         {
             _logger.LogError(ex, "Error in ParseAllSchedules function");
 
-            return new ObjectResult(new 
-            { 
+            return new ObjectResult(new
+            {
                 error = ex.Message
             })
             {

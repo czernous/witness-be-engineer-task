@@ -31,7 +31,6 @@ builder.Logging.AddConsole();
 builder.Services.AddSqliteLeaseCache($"Data Source={dbPath}");
 Console.WriteLine($"[LeaseApi] Using database at: {dbPath}");
 builder.Services.AddScoped<IGetOrProcessScheduleNoticeOfLeaseService, GetOrProcessScheduleNoticeOfLeaseService>();
-builder.Services.AddScoped<IGetScheduleNoticeOfLeaseStatusService, GetScheduleNoticeOfLeaseStatusService>();
 
 // Register Function client
 builder.Services.AddParseScheduleFunctionClient(builder.Configuration);
@@ -51,15 +50,17 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 // Main endpoint: GET /{titleNumber}
-app.MapGet("/{titleNumber}", (IGetOrProcessScheduleNoticeOfLeaseService getOrProcessService, string titleNumber) =>
-  getOrProcessService.GetItemOrScheduleProcessing(titleNumber))
+app.MapGet("/{titleNumber}", (IGetOrProcessScheduleNoticeOfLeaseService service, string titleNumber) =>
+  service.GetOrInitiateProcessing(titleNumber))
 .WithName("GetLeaseByTitleNumber")
-.WithOpenApi();
+.WithOpenApi()
+.WithDescription("Retrieves lease schedule data or initiates batch processing if not cached");
 
 // Status endpoint: GET /status/{titleNumber}
-app.MapGet("/status/{titleNumber}", (IGetScheduleNoticeOfLeaseStatusService statusService, string titleNumber) =>
-  statusService.GetStatus(titleNumber))
+app.MapGet("/status/{titleNumber}", (IGetOrProcessScheduleNoticeOfLeaseService service, string titleNumber) =>
+  service.GetStatus(titleNumber))
 .WithName("GetStatus")
-.WithOpenApi();
+.WithOpenApi()
+.WithDescription("Gets processing status for a title number without initiating new processing");
 
 app.Run();

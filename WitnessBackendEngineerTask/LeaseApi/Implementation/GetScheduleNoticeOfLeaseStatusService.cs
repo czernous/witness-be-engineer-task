@@ -1,6 +1,5 @@
 using LeaseApi.Interfaces;
 using LeaseApi.Models;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Persistence.Interfaces;
 

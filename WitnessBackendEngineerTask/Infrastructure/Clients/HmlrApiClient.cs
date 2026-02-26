@@ -60,7 +60,7 @@ public sealed class HmlrApiClient : IHmlrApiClient
         // Configure Basic Authentication
         var credentials = Convert.ToBase64String(
             Encoding.UTF8.GetBytes($"{_options.Username}:{_options.Password}"));
-        _httpClient.DefaultRequestHeaders.Authorization = 
+        _httpClient.DefaultRequestHeaders.Authorization =
             new AuthenticationHeaderValue("Basic", credentials);
     }
 }

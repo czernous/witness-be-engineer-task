@@ -22,7 +22,7 @@ public sealed class ParseScheduleFunctionClient : IParseScheduleFunctionClient
     /// <param name="options">Configuration options for the Azure Function.</param>
     /// <param name="logger">Logger instance.</param>
     public ParseScheduleFunctionClient(
-        HttpClient httpClient, 
+        HttpClient httpClient,
         IOptions<ParseScheduleFunctionOptions> options,
         ILogger<ParseScheduleFunctionClient> logger)
     {
@@ -46,8 +46,8 @@ public sealed class ParseScheduleFunctionClient : IParseScheduleFunctionClient
             {
                 var errorContent = await response.Content.ReadAsStringAsync(cancellationToken);
                 _logger.LogError(
-                    "ParseAllSchedules function returned error {StatusCode}: {Error}", 
-                    response.StatusCode, 
+                    "ParseAllSchedules function returned error {StatusCode}: {Error}",
+                    response.StatusCode,
                     errorContent);
 
                 throw new HttpRequestException($"Function returned {response.StatusCode}: {errorContent}");
