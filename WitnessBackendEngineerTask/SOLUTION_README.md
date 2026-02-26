@@ -64,22 +64,8 @@ This solution provides a non-blocking async API for retrieving parsed lease sche
 - .NET 8 SDK
 - Azure Functions Core Tools (for running Functions locally)
 
-### Step 1: Start HmlrApi
-```bash
-cd HmlrApi
-dotnet run
-# Runs on https://localhost:7203
-```
-
-### Step 2: Start Azure Function
-```bash
-cd Functrions
-func start
-# Runs on http://localhost:7071
-```
-
-### Step 3: Start LeaseApi
-All services can be started by hitting Start iv VS.
+### Startup
+All services can be started by hitting Start in VS.
 
 ## API Usage
 
